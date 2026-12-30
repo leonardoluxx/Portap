@@ -1,0 +1,15 @@
+# Manifiesto de instalación de Portap: "origen  destino"
+# Los directorios se copian completos; los ficheros usan su ruta final.
+lib/portap	usr/lib/portap/portap
+bin/portap	usr/bin/portap
+bin/portapd	usr/bin/portapd
+bin/portapctl	usr/bin/portapctl
+bin/portap-settings	usr/bin/portap-settings
+data/org.portap.clipboard.gschema.xml	usr/share/glib-2.0/schemas/org.portap.clipboard.gschema.xml
+data/icons/portap.svg	usr/share/icons/hicolor/scalable/apps/portap.svg
+data/icons/portap-private.svg	usr/share/icons/hicolor/scalable/apps/portap-private.svg
+data/portap.desktop	usr/share/applications/portap.desktop
+data/portap-settings.desktop	usr/share/applications/portap-settings.desktop
+data/portap-daemon.desktop	etc/xdg/autostart/portap-daemon.desktop
+README.md	usr/share/doc/portap/README.md
+docs	usr/share/doc/portap/docs

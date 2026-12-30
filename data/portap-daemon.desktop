@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Portap (service)
+Name[es]=Portap (servicio)
+Comment=Portap clipboard history service
+Comment[es]=Servicio de historial del portapapeles de Portap
+Exec=portapd
+Icon=portap
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2

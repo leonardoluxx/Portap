@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Portap Settings
+Name[es]=Ajustes de Portap
+Comment=Configure Portap
+Comment[es]=Configuración de Portap
+Exec=portap-settings
+Icon=portap
+Terminal=false
+Categories=Settings;Utility;
+Keywords=clipboard;settings;portap;ajustes;

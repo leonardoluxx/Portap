@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Portap
+Comment=Clipboard history
+Comment[es]=Historial del portapapeles
+Exec=portap
+Icon=portap
+Terminal=false
+Categories=Utility;
+Keywords=clipboard;history;paste;portapapeles;historial;

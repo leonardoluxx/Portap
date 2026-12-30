@@ -1,0 +1,19 @@
+portap (1.0.0) unstable; urgency=medium
+
+  * Initial public release of Portap for Linux Mint Cinnamon (X11).
+  * Authenticated encryption at rest (AES-256-GCM + HKDF-SHA256 +
+    HMAC-SHA256) with master key stored in libsecret (0600 keyfile fallback),
+    in-memory SQLite persistence (clipboard.db.enc), encrypted images and
+    thumbnails, atomic key rotation, and optional Scrypt + AES-256-GCM
+    passphrase-encrypted backups.
+  * Strict UUID validation, http/https link validation, 0700/0600 file
+    permissions, symlink rejection, and opt-in GitHub Releases update checker.
+  * Polished drag and drop (full text, PNG images with thumbnail preview, and
+    http/https URIs) with focus-loss protection.
+  * Redesigned Settings window with live appearance preview, style presets,
+    compact cards, horizontal chip lists, visual shortcuts grid, compatibility
+    card, and new options (row spacing/radius, 1–9 numbers with Alt+1..9 paste,
+    timestamp format, single/double-click paste).
+  * Full Spanish/English UI and documentation.
+
+ -- Portap Maintainers <portap.maintainers@users.noreply.github.com>  Wed, 30 Dec 2026 12:00:00 -0600

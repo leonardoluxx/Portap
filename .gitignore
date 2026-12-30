@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Construcción y paquetes
+build/
+dist/
+debian/portap/
+*.deb
+*.buildinfo
+*.changes
+
+# Datos y cachés locales de Portap
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.enc
+*.enc
+*.key
+*.sqlite3
+*.log
+*.json
+.env
+.env.*
+!_/docs/**/*.json
+
+# Artefactos de pruebas y capturas
+.shots/
+tests/__pycache__/
+.cache/
+.coverage
+htmlcov/
+
+# Editores y sistema
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Herramientas locales
+.freepi/

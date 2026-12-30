@@ -1,0 +1,325 @@
+/* Estilo base de Portap. Usa los colores nombrados de GTK3 (@theme_*) para
+   heredar el tema de Cinnamon (Mint-Y, Mint-Y-Dark…). Los valores que el
+   usuario cambia en Ajustes → Apariencia se añaden encima como CSS dinámico
+   (ver portap/appearance.py).
+
+   La ventana es RGBA con app_paintable (esquinas redondeadas), así que GTK no
+   pinta su fondo: lo pinta la caja raíz .portap-surface. Las secciones
+   internas son transparentes para que el fondo y la opacidad configurados se
+   apliquen a toda la tarjeta de una vez. */
+
+window.portap-panel {
+  background-color: transparent;
+  color: @theme_fg_color;
+}
+
+.portap-surface {
+  background-color: @theme_bg_color;
+  border: 1px solid @borders;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.portap-header {
+  padding: 10px 10px 8px 10px;
+  border-bottom: 1px solid @borders;
+  background-color: transparent;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.portap-drag-handle {
+  padding: 2px 4px;
+  border-radius: 6px;
+  opacity: 0.55;
+}
+
+.portap-drag-handle:hover {
+  background-color: alpha(@theme_fg_color, 0.10);
+  opacity: 0.95;
+}
+
+.portap-chips {
+  padding: 0 10px 8px 10px;
+}
+
+.portap-chip {
+  padding: 1px 8px;
+  min-height: 0;
+  border-radius: 10px;
+  font-size: 0.8em;
+  background-color: alpha(@theme_selected_bg_color, 0.25);
+  border: none;
+  box-shadow: none;
+}
+
+.portap-search {
+  min-height: 34px;
+  border-radius: 9px;
+  padding: 0 10px;
+}
+
+.portap-icon-button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 2px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.portap-icon-button:hover {
+  background-color: alpha(@theme_fg_color, 0.10);
+}
+
+.portap-icon-button.portap-active {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+.portap-list {
+  background-color: transparent;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.portap-list row {
+  padding: 7px 10px;
+  border-bottom: 1px solid alpha(@borders, 0.55);
+}
+
+.portap-list row:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+.portap-list row.portap-section-row {
+  padding: 4px 10px 3px 10px;
+  background-color: alpha(@theme_fg_color, 0.05);
+  border-bottom: 1px solid alpha(@borders, 0.55);
+}
+
+.portap-section {
+  font-size: 0.76em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  opacity: 0.70;
+}
+
+.portap-preview {
+  font-size: 0.95em;
+}
+
+.portap-meta {
+  font-size: 0.78em;
+  opacity: 0.65;
+}
+
+.portap-thumb {
+  border: 1px solid @borders;
+  border-radius: 6px;
+  background-color: transparent;
+}
+
+.portap-kind-icon {
+  opacity: 0.60;
+}
+
+.portap-empty {
+  padding: 0;
+  opacity: 0.80;
+}
+
+.portap-empty-box {
+  padding: 30px 18px;
+}
+
+.portap-empty-icon {
+  opacity: 0.35;
+}
+
+.portap-footer {
+  padding: 7px 12px;
+  font-size: 0.78em;
+  opacity: 0.78;
+  border-top: 1px solid alpha(@theme_fg_color, 0.14);
+  background-color: transparent;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.portap-footer-count {
+  font-weight: 600;
+}
+
+.portap-undo {
+  padding: 6px 12px 6px 12px;
+  border-top: 1px solid alpha(@theme_fg_color, 0.14);
+  background-color: alpha(@theme_selected_bg_color, 0.16);
+}
+
+.portap-undo button {
+  padding: 2px 10px;
+}
+
+/* ---- visor del historial en la ventana de Ajustes ---- */
+.portap-history-list {
+  background-color: transparent;
+}
+
+.portap-history-list row {
+  padding: 4px 6px;
+  border-bottom: 1px solid alpha(@borders, 0.5);
+}
+
+.portap-history-preview {
+  font-size: 0.95em;
+}
+
+.portap-history-meta {
+  font-size: 0.78em;
+  opacity: 0.65;
+}
+
+/* ------------------------- ventana de ajustes -------------------------- */
+/* GtkScrolledWindow dibuja una línea punteada ("undershoot") cuando hay más
+   contenido: en Portap se desactiva para que la ventana quede limpia. */
+scrolledwindow undershoot,
+scrolledwindow undershoot.top,
+scrolledwindow undershoot.bottom,
+scrolledwindow overshoot,
+scrolledwindow overshoot.top,
+scrolledwindow overshoot.bottom {
+  background-image: none;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+window.portap-settings {
+  background-color: @theme_bg_color;
+}
+
+.portap-sidebar {
+  background-color: transparent;
+  border-right: 1px solid @borders;
+}
+
+.portap-sidebar row {
+  padding: 0;
+  border: none;
+}
+
+.portap-sidebar row:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+.portap-setting-row {
+  background-color: transparent;
+}
+
+.portap-about-title {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.portap-about-subtitle {
+  font-size: 0.95em;
+  opacity: 0.75;
+}
+
+.portap-error {
+  color: #c0392b;
+}
+
+.portap-index-badge {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 0.72em;
+  font-weight: bold;
+  background-color: alpha(@theme_fg_color, 0.10);
+  color: @theme_fg_color;
+}
+
+.portap-list row:selected .portap-index-badge {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: inherit;
+}
+
+/* --- Tarjetas, chips y tabla de atajos en Ajustes --- */
+.portap-card {
+  background-color: alpha(@theme_fg_color, 0.035);
+  border: 1px solid alpha(@borders, 0.65);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.portap-card-title {
+  font-size: 0.78em;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+  padding-bottom: 4px;
+}
+
+.portap-list-chip {
+  padding: 2px 4px 2px 9px;
+  border-radius: 12px;
+  background-color: alpha(@theme_fg_color, 0.08);
+  border: 1px solid alpha(@borders, 0.65);
+}
+
+.portap-list-chip button {
+  padding: 0;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 9px;
+}
+
+.portap-kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85em;
+  font-weight: 600;
+  background-color: alpha(@theme_fg_color, 0.08);
+  border: 1px solid alpha(@borders, 0.85);
+  box-shadow: 0 1px 0 alpha(@borders, 0.6);
+}
+
+.portap-preset-btn {
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1px solid alpha(@borders, 0.75);
+  background-color: alpha(@theme_fg_color, 0.04);
+}
+
+.portap-preset-btn:hover {
+  background-color: alpha(@theme_selected_bg_color, 0.22);
+  border-color: @theme_selected_bg_color;
+}
+
+.portap-preview-stage {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background-color: alpha(@theme_fg_color, 0.05);
+}
+
+.portap-compat-ok {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+.portap-compat-warn {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+.portap-compat-no {
+  color: #e74c3c;
+  font-weight: bold;
+}

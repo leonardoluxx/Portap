@@ -1,0 +1,49 @@
+#!/bin/sh
+# postinst de Portap
+set -e
+
+PORTAP_BIN=/usr/bin/portap
+SCHEMA_DIR=/usr/share/glib-2.0/schemas
+
+compile_schemas() {
+    if [ -x /usr/bin/glib-compile-schemas ] && [ -d "$SCHEMA_DIR" ]; then
+        glib-compile-schemas "$SCHEMA_DIR" >/dev/null 2>&1 || true
+    fi
+}
+
+refresh_caches() {
+    if [ -x /usr/bin/update-desktop-database ] && [ -d /usr/share/applications ]; then
+        update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+    fi
+    if [ -x /usr/bin/gtk-update-icon-cache ] && [ -d /usr/share/icons/hicolor ]; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    fi
+}
+
+case "$1" in
+    configure)
+        compile_schemas
+        refresh_caches
+
+        # El atajo Super+V es un ajuste de usuario (dconf) y no se puede crear
+        # desde aquí, que se ejecuta como root: lo registra el servicio de
+        # Portap la primera vez que arranca en la sesión de cada usuario
+        # (autostart /etc/xdg/autostart/portap-daemon.desktop) o al ejecutar
+        # `portap setup`. Se avisa si queda una instalación de desarrollo en
+        # el home, que podría duplicar el servicio.
+        for home in /home/*; do
+            [ -d "$home" ] || continue
+            if [ -e "$home/.local/bin/portapd" ] || [ -e "$home/.local/bin/clipmintd" ]; then
+                echo "portap: aviso: hay una instalación de desarrollo en $home/.local." >&2
+                echo "portap: ejecuta scripts/uninstall-dev.sh de ese proyecto para evitar" >&2
+                echo "portap: dos servicios o dos autostart en la misma sesión." >&2
+            fi
+        done
+    ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+    ;;
+    *)
+    ;;
+esac
+
+exit 0

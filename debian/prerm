@@ -1,0 +1,44 @@
+#!/bin/sh
+# prerm de Portap
+set -e
+
+stop_user_processes() {
+    # Solo procesos del servicio y del panel de Portap; nunca sesiones ajenas.
+    pkill -TERM -f '^(/usr/bin/python3 )?/usr/bin/portapd( |$)' >/dev/null 2>&1 || true
+    pkill -TERM -f '^(/usr/bin/python3 )?/usr/bin/portap --panel( |$)' >/dev/null 2>&1 || true
+}
+
+remove_user_shortcuts() {
+    # Los atajos viven en el dconf de cada usuario. Se quitan solo las entradas
+    # propias de Portap, usuario por usuario, en las sesiones activas.
+    [ -x /usr/bin/portapctl ] || return 0
+    for bus in /run/user/*/bus; do
+        [ -S "$bus" ] || continue
+        uid=$(basename "$(dirname "$bus")")
+        user=$(getent passwd "$uid" | cut -d: -f1)
+        [ -n "$user" ] || continue
+        home=$(getent passwd "$uid" | cut -d: -f6)
+        [ -d "$home" ] || continue
+        if command -v runuser >/dev/null 2>&1; then
+            runuser -u "$user" -- env HOME="$home" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" \
+                XDG_RUNTIME_DIR="/run/user/$uid" \
+                /usr/bin/portapctl remove-shortcuts >/dev/null 2>&1 || true
+        fi
+    done
+}
+
+case "$1" in
+    remove|upgrade|deconfigure)
+        stop_user_processes
+        if [ "$1" = "remove" ]; then
+            remove_user_shortcuts
+        fi
+    ;;
+    failed-upgrade)
+    ;;
+    *)
+    ;;
+esac
+
+exit 0

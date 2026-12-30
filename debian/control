@@ -1,0 +1,19 @@
+Package: portap
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Portap Maintainers <portap.maintainers@users.noreply.github.com>
+Installed-Size: 620
+Depends: python3 (>= 3.10), python3-gi, python3-cryptography, gir1.2-gtk-3.0, libglib2.0-bin, libx11-6, libxtst6, dconf-gsettings-backend | gsettings-backend, librsvg2-common
+Recommends: cinnamon, gir1.2-secret-1
+Suggests: xclip
+Description: clipboard history for Linux Mint Cinnamon
+ Portap keeps a local history of what you copy (text and images) and shows
+ it in a floating panel opened from a keyboard shortcut. Selecting an entry
+ copies it back and pastes it into the window you were working in.
+ .
+ Features: text and image history stored in SQLite, pinned items,
+ incremental search, private mode, secret filtering, configurable appearance
+ and behaviour, and a full settings window. Everything stays in the user's
+ home directory; nothing is sent over the network.

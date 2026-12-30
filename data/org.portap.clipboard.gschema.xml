@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="portap">
+  <schema id="org.portap.clipboard" path="/org/portap/clipboard/">
+    <key name="enabled" type="b">
+      <default>true</default>
+      <summary>Activar el historial</summary>
+      <description>Si es false no se registra ninguna copia nueva.</description>
+    </key>
+    <key name="autostart" type="b">
+      <default>true</default>
+      <summary>Iniciar con la sesión</summary>
+      <description>Arranca el servicio al iniciar sesión.</description>
+    </key>
+    <key name="shortcut" type="s">
+      <default>&#x27;&lt;Super&gt;v&#x27;</default>
+      <summary>Atajo para abrir el panel</summary>
+      <description>Acelerador de Cinnamon, por ejemplo &lt;Super&gt;v. Vacío = sin atajo.</description>
+    </key>
+    <key name="shortcut-private" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Atajo para el modo privado</summary>
+      <description>Acelerador de Cinnamon. Vacío = sin atajo.</description>
+    </key>
+    <key name="language" type="s">
+      <default>&#x27;auto&#x27;</default>
+      <summary>Idioma de la interfaz</summary>
+      <description>auto | es | en</description>
+    </key>
+    <key name="show-tray-icon" type="b">
+      <default>true</default>
+      <summary>Mostrar el icono en la bandeja del sistema</summary>
+      <description>Icono con menú rápido en la bandeja de Cinnamon.</description>
+    </key>
+    <key name="max-items" type="u">
+      <default>200</default>
+      <summary>Número máximo de elementos</summary>
+      <description>0 = sin límite. Los fijados no cuentan.</description>
+    </key>
+    <key name="max-text-bytes" type="u">
+      <default>1048576</default>
+      <summary>Tamaño máximo de texto</summary>
+      <description>Bytes. Los textos mayores se descartan.</description>
+    </key>
+    <key name="max-image-bytes" type="u">
+      <default>8388608</default>
+      <summary>Tamaño máximo de imagen</summary>
+      <description>Bytes del PNG. Las imágenes mayores se descartan.</description>
+    </key>
+    <key name="thumbnail-px" type="u">
+      <default>320</default>
+      <summary>Tamaño de la miniatura</summary>
+      <description>Lado mayor en píxeles.</description>
+    </key>
+    <key name="max-db-mb" type="u">
+      <default>200</default>
+      <summary>Tamaño máximo del historial</summary>
+      <description>MiB totales (base de datos e imágenes). 0 = sin límite.</description>
+    </key>
+    <key name="duplicate-mode" type="s">
+      <default>&#x27;move-top&#x27;</default>
+      <summary>Elementos duplicados</summary>
+      <description>move-top | discard | allow</description>
+    </key>
+    <key name="sort-order" type="s">
+      <default>&#x27;recent&#x27;</default>
+      <summary>Orden de la lista</summary>
+      <description>recent | usage</description>
+    </key>
+    <key name="max-age-days" type="u">
+      <default>30</default>
+      <summary>Antigüedad máxima</summary>
+      <description>Días. 0 = sin límite.</description>
+    </key>
+    <key name="confirm-delete" type="b">
+      <default>true</default>
+      <summary>Confirmar antes de borrar</summary>
+      <description>Pide confirmación al borrar un elemento o al vaciar el historial.</description>
+    </key>
+    <key name="pinned-max" type="u">
+      <default>0</default>
+      <summary>Número máximo de fijados</summary>
+      <description>0 = ilimitado.</description>
+    </key>
+    <key name="pinned-survive-clear" type="b">
+      <default>true</default>
+      <summary>Conservar los fijados al vaciar</summary>
+      <description>Los fijados sobreviven a vaciar el historial y a la purga.</description>
+    </key>
+    <key name="pinned-sync-dir" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Carpeta de sincronización de fijados</summary>
+      <description>Carpeta donde se guarda portap-pinned.json; si otra máquina actualiza el archivo, se importa.</description>
+    </key>
+    <key name="private-on-lock" type="b">
+      <default>false</default>
+      <summary>Modo privado al bloquear la pantalla</summary>
+      <description>Escucha org.cinnamon.ScreenSaver.</description>
+    </key>
+    <key name="private-auto-off-minutes" type="u">
+      <default>0</default>
+      <summary>Desactivar el modo privado automáticamente</summary>
+      <description>Minutos tras los que se desactiva solo. 0 = nunca.</description>
+    </key>
+    <key name="clear-on-private" type="b">
+      <default>false</default>
+      <summary>Vaciar lo no fijado al activar el modo privado</summary>
+      <description>Limpia el historial reciente al activar el modo privado.</description>
+    </key>
+    <key name="private-off-on-unlock" type="b">
+      <default>false</default>
+      <summary>Desactivar el modo privado al desbloquear</summary>
+      <description>Solo si lo activó el bloqueo.</description>
+    </key>
+    <key name="exclude-secret-hint" type="b">
+      <default>true</default>
+      <summary>Descartar secretos anunciados</summary>
+      <description>Respeta el átomo x-kde-passwordManagerHint.</description>
+    </key>
+    <key name="exclude-patterns" type="as">
+      <default>[&#x27;-----BEGIN [A-Z ]*PRIVATE KEY-----&#x27;]</default>
+      <summary>Patrones de texto excluidos</summary>
+      <description>Expresiones regulares de Python.</description>
+    </key>
+    <key name="exclude-windows" type="as">
+      <default>[]</default>
+      <summary>Ventanas excluidas</summary>
+      <description>Parte del nombre de clase o del título.</description>
+    </key>
+    <key name="privacy-profiles" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Perfiles de privacidad</summary>
+      <description>JSON con los perfiles: nombre, ventanas y patrones excluidos y estado de modo privado.</description>
+    </key>
+    <key name="active-profile" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Perfil de privacidad activo</summary>
+      <description>Id del perfil activo; vacío = ninguno.</description>
+    </key>
+    <key name="auto-clear-minutes" type="u">
+      <default>0</default>
+      <summary>Vaciar tras inactividad</summary>
+      <description>Minutos sin copias antes de vaciar lo no fijado. 0 = nunca.</description>
+    </key>
+    <key name="theme" type="s">
+      <default>&#x27;system&#x27;</default>
+      <summary>Tema</summary>
+      <description>system | light | dark</description>
+    </key>
+    <key name="panel-width" type="u">
+      <default>660</default>
+      <summary>Anchura del panel</summary>
+      <description>Píxeles.</description>
+    </key>
+    <key name="panel-height" type="u">
+      <default>540</default>
+      <summary>Altura del panel</summary>
+      <description>Píxeles.</description>
+    </key>
+    <key name="panel-position" type="s">
+      <default>&#x27;center&#x27;</default>
+      <summary>Posición en pantalla</summary>
+      <description>center | cursor | top-left | top-right | bottom-center</description>
+    </key>
+    <key name="panel-monitor" type="s">
+      <default>&#x27;auto&#x27;</default>
+      <summary>Monitor</summary>
+      <description>auto | primary | índice (0, 1, 2…)</description>
+    </key>
+    <key name="remember-position" type="b">
+      <default>false</default>
+      <summary>Recordar la última posición</summary>
+      <description>Se activa al arrastrar el panel.</description>
+    </key>
+    <key name="panel-x" type="i">
+      <default>0</default>
+      <summary>Coordenada X del panel</summary>
+      <description>Posición recordada.</description>
+    </key>
+    <key name="panel-y" type="i">
+      <default>0</default>
+      <summary>Coordenada Y del panel</summary>
+      <description>Posición recordada.</description>
+    </key>
+    <key name="accent-color" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Color de acento</summary>
+      <description>Vacío = color del tema; si no, #rrggbb.</description>
+    </key>
+    <key name="bg-color" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Color de fondo</summary>
+      <description>Vacío = color del tema; si no, #rrggbb.</description>
+    </key>
+    <key name="bg-opacity" type="u">
+      <default>100</default>
+      <summary>Opacidad del fondo</summary>
+      <description>Porcentaje 0-100.</description>
+    </key>
+    <key name="fg-color" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Color del texto</summary>
+      <description>Vacío = color del tema; si no, #rrggbb.</description>
+    </key>
+    <key name="border-color" type="s">
+      <default>&#x27;&#x27;</default>
+      <summary>Color del borde</summary>
+      <description>Vacío = color del tema; si no, #rrggbb.</description>
+    </key>
+    <key name="border-width" type="u">
+      <default>1</default>
+      <summary>Grosor del borde</summary>
+      <description>Píxeles 0-4.</description>
+    </key>
+    <key name="corner-radius" type="u">
+      <default>12</default>
+      <summary>Radio de las esquinas</summary>
+      <description>Píxeles 0-28.</description>
+    </key>
+    <key name="shadow-intensity" type="u">
+      <default>60</default>
+      <summary>Intensidad de la sombra</summary>
+      <description>Porcentaje 0-100.</description>
+    </key>
+    <key name="font-scale" type="u">
+      <default>100</default>
+      <summary>Tamaño de letra</summary>
+      <description>Porcentaje 80-140.</description>
+    </key>
+    <key name="row-density" type="s">
+      <default>&#x27;normal&#x27;</default>
+      <summary>Densidad de las filas</summary>
+      <description>compact | normal | comfortable</description>
+    </key>
+    <key name="row-spacing" type="u">
+      <default>0</default>
+      <summary>Espacio entre filas</summary>
+      <description>Píxeles entre cada elemento de la lista (0-12).</description>
+    </key>
+    <key name="row-radius" type="u">
+      <default>0</default>
+      <summary>Radio de las filas</summary>
+      <description>Redondeo de las esquinas de cada elemento (0-16 px).</description>
+    </key>
+    <key name="animation-type" type="s">
+      <default>&#x27;fade&#x27;</default>
+      <summary>Animación</summary>
+      <description>none | fade | scale</description>
+    </key>
+    <key name="animation-duration" type="u">
+      <default>105</default>
+      <summary>Duración de la animación</summary>
+      <description>Milisegundos 0-400.</description>
+    </key>
+    <key name="show-header" type="b">
+      <default>true</default>
+      <summary>Mostrar la cabecera</summary>
+      <description>Búsqueda y botones.</description>
+    </key>
+    <key name="show-footer" type="b">
+      <default>true</default>
+      <summary>Mostrar el pie con los atajos</summary>
+      <description>Barra inferior de ayuda.</description>
+    </key>
+    <key name="show-row-buttons" type="b">
+      <default>true</default>
+      <summary>Mostrar los botones de fijar y borrar</summary>
+      <description>En cada fila.</description>
+    </key>
+    <key name="show-thumbnails" type="b">
+      <default>true</default>
+      <summary>Mostrar miniaturas de imagen</summary>
+      <description>Miniatura en las entradas de imagen.</description>
+    </key>
+    <key name="show-item-numbers" type="b">
+      <default>false</default>
+      <summary>Mostrar números 1–9</summary>
+      <description>Muestra insignias numéricas y permite pegar al instante con Alt+1..9.</description>
+    </key>
+    <key name="preview-lines" type="u">
+      <default>2</default>
+      <summary>Líneas de vista previa</summary>
+      <description>1-5 líneas por fila.</description>
+    </key>
+    <key name="show-metadata" type="b">
+      <default>true</default>
+      <summary>Mostrar los metadatos</summary>
+      <description>Tipo, tamaño, líneas y fecha.</description>
+    </key>
+    <key name="show-source" type="b">
+      <default>true</default>
+      <summary>Mostrar la aplicación de origen</summary>
+      <description>Nombre de la aplicación desde la que se copió.</description>
+    </key>
+    <key name="timestamp-format" type="s">
+      <default>&#x27;relative&#x27;</default>
+      <summary>Formato de fecha y hora</summary>
+      <description>relative | clock | date</description>
+    </key>
+    <key name="paste-auto" type="b">
+      <default>true</default>
+      <summary>Pegar automáticamente al seleccionar</summary>
+      <description>Comprueba el portapapeles y envía la combinación de pegado.</description>
+    </key>
+    <key name="paste-mode" type="s">
+      <default>&#x27;auto&#x27;</default>
+      <summary>Combinación de pegado</summary>
+      <description>auto | ctrl-v | ctrl-shift-v</description>
+    </key>
+    <key name="paste-delay-ms" type="u">
+      <default>110</default>
+      <summary>Retardo del pegado automático</summary>
+      <description>Milisegundos de espera antes de inyectar la combinación (0-500).</description>
+    </key>
+    <key name="paste-terminal-apps" type="as">
+      <default>[&#x27;gnome-terminal&#x27;, &#x27;gnome-terminal-server&#x27;, &#x27;xterm&#x27;, &#x27;uxterm&#x27;, &#x27;konsole&#x27;, &#x27;tilix&#x27;, &#x27;terminator&#x27;, &#x27;alacritty&#x27;, &#x27;kitty&#x27;, &#x27;xfce4-terminal&#x27;, &#x27;mate-terminal&#x27;, &#x27;guake&#x27;, &#x27;tilda&#x27;, &#x27;sakura&#x27;, &#x27;lxterminal&#x27;]</default>
+      <summary>Aplicaciones de terminal</summary>
+      <description>Clases de ventana (WM_CLASS) donde el modo automático usa Ctrl+Shift+V.</description>
+    </key>
+    <key name="close-on-select" type="b">
+      <default>true</default>
+      <summary>Cerrar el panel al seleccionar</summary>
+      <description>Si es false, el panel sigue abierto.</description>
+    </key>
+    <key name="close-on-focus-out" type="b">
+      <default>true</default>
+      <summary>Cerrar el panel al perder el foco</summary>
+      <description>Se oculta al hacer clic fuera.</description>
+    </key>
+    <key name="single-click-paste" type="b">
+      <default>true</default>
+      <summary>Pegar con un solo clic</summary>
+      <description>Si se desactiva, se pega con doble clic para facilitar arrastrar y soltar.</description>
+    </key>
+    <key name="remember-search" type="b">
+      <default>false</default>
+      <summary>Recordar la última búsqueda</summary>
+      <description>Reutiliza la búsqueda al reabrir.</description>
+    </key>
+    <key name="focus-on-open" type="s">
+      <default>&#x27;search&#x27;</default>
+      <summary>Foco al abrir el panel</summary>
+      <description>search | first-row | list</description>
+    </key>
+    <key name="diagnostics-log" type="b">
+      <default>false</default>
+      <summary>Registro de diagnóstico</summary>
+      <description>Escribe el registro del servicio en ~/.cache/portap/daemon.log.</description>
+    </key>
+  </schema>
+</schemalist>

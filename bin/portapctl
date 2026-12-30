@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Herramienta de línea de órdenes de Portap."""
+
+import os
+import sys
+from pathlib import Path
+
+
+def _bootstrap() -> None:
+    here = Path(__file__).resolve()
+    candidates = []
+    if os.environ.get("PORTAP_LIB"):
+        candidates.append(Path(os.environ["PORTAP_LIB"]))
+    candidates += [here.parent.parent / "lib", Path("/usr/lib/portap")]
+    for base in candidates:
+        if (base / "portap" / "__init__.py").exists():
+            sys.path.insert(0, str(base))
+            return
+    sys.stderr.write("portapctl: no se encuentra el paquete portap\n")
+    raise SystemExit(1)
+
+
+_bootstrap()
+
+from portap.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,25 @@
+#!/bin/sh
+# postrm de Portap
+set -e
+
+case "$1" in
+    purge)
+        # Los datos del usuario NO se borran desde aquí (política Debian: los
+        # ficheros del home pertenecen al usuario). Se indica cómo hacerlo.
+        rm -rf /usr/lib/portap >/dev/null 2>&1 || true
+        echo "portap: los datos de usuario se conservan en ~/.local/share/portap." >&2
+        echo "portap: para borrarlos: portapctl purge-user-data --yes" >&2
+    ;;
+    remove)
+        rm -rf /usr/lib/portap >/dev/null 2>&1 || true
+        if [ -d /usr/share/glib-2.0/schemas ] && [ -x /usr/bin/glib-compile-schemas ]; then
+            glib-compile-schemas /usr/share/glib-2.0/schemas >/dev/null 2>&1 || true
+        fi
+    ;;
+    upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+    ;;
+    *)
+    ;;
+esac
+
+exit 0
